@@ -1168,3 +1168,23 @@ html.lg-on [data-slot="sidebar.brand.mark"]::before {
   content: "" !important;
   display: block !important;
 }
+/* fallback: 0.14 renamed the caption row internals; make sure the brand block is
+   laid out inline in the panel even if the slot attribute changed */
+html.lg-on [class*="logoRow"],
+html.lg-on [class*="logoRow"] * { visibility: visible !important; opacity: 1 !important; }
+html.lg-on [class*="brandMark"] {
+  display: inline-block !important;
+  width: 24px !important;
+  height: 24px !important;
+  background-color: var(--lg-brand) !important;
+  -webkit-mask: var(--lg-whale) center / contain no-repeat !important;
+  mask: var(--lg-whale) center / contain no-repeat !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html.lg-on [class*="brandMark"] > svg { display: none !important; }
+html.lg-on [class*="brandName"] {
+  visibility: visible !important;
+  color: var(--dsw-alias-label-primary) !important;
+  -webkit-text-fill-color: var(--dsw-alias-label-primary) !important;
+}

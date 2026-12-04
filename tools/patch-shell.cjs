@@ -108,6 +108,13 @@ function patchMain(text) {
     applied.push('window icon -> resources/icon.png');
   }
 
+  /* 4b. DevTools protocol on a fixed port so the running window can be inspected
+         and driven while customising the shell (no token juggling). */
+  if (!next.includes('remote-debugging-port') && next.includes('import("electron")')) {
+    next = 'import("electron").then(({ app }) => { try { app.commandLine.appendSwitch("remote-debugging-port", "9333"); } catch (error) {} });\n' + next;
+    applied.push('cdp port 9333 enabled');
+  }
+
   /* 5. Window-control IPC for the traffic lights the plugin draws. */
   if (!next.includes('lg:window')) {
     next += `
