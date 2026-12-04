@@ -349,7 +349,7 @@ window.__ModuleLoader__.load({
        * on that line rather than on the modal header line.
        */
       const brandCentre = () => {
-        const brand = doc.querySelector('[class*="hHd-Xa_brand"]');
+        const brand = doc.querySelector('[class*="hHd-Xa_brand"]') || doc.querySelector('[class*="logoRow"]');
         if (brand === null) return 46;
         const rect = brand.getBoundingClientRect();
         return Math.round(rect.top + rect.height / 2);

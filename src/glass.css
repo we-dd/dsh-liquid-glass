@@ -1134,3 +1134,37 @@ html.lg-on #root {
 html.lg-on { color-scheme: normal !important; }
 html.lg-on body { color-scheme: light !important; }
 html.lg-on body[data-ds-dark-theme] { color-scheme: dark !important; }
+
+/* ============================================================================
+   Sidebar caption row (DSH 0.14): the shell moves the brand row into its own
+   titlebar strip when [data-windows-titlebar] is present. Our frameless window
+   draws that strip itself, so pin the row back to the top of the panel at a
+   readable height — otherwise the logo disappears and everything below shifts up.
+   ========================================================================== */
+html.lg-on [class*="logoRow"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+}
+html.lg-on [class*="brand"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+html.lg-on [data-slot="sidebar.brand.mark"] {
+  flex: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+}
+html.lg-on [data-slot="sidebar.brand.mark"]::before {
+  width: 20px !important;
+  height: 15px !important;
+  content: "" !important;
+  display: block !important;
+}
