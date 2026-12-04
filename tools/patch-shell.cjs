@@ -97,7 +97,18 @@ function patchMain(text) {
     applied.push('setTitleBarOverlay guarded');
   }
 
-  /* 4. Window-control IPC for the traffic lights the plugin draws. */
+  /* 4. Window / taskbar icon: Electron can override the executable's embedded
+        icon per window, so the official brand mark is used instead. */
+  const iconAnchor = 'show: false,\n    title: app.getName(),';
+  if (next.includes(iconAnchor) && !next.includes('resourcesPath + "/icon.png"')) {
+    next = next.replace(
+      iconAnchor,
+      'show: false,\n    icon: process.resourcesPath + "/icon.png",\n    title: app.getName(),',
+    );
+    applied.push('window icon -> resources/icon.png');
+  }
+
+  /* 5. Window-control IPC for the traffic lights the plugin draws. */
   if (!next.includes('lg:window')) {
     next += `
 void import("electron").then(({ ipcMain, BrowserWindow }) => {
